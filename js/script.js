@@ -1,4 +1,3 @@
-// --- Animation de confettis (canvas, sans librairie externe) ---
 function launchConfetti() {
   const canvas = document.getElementById("confetti-canvas");
   if (!canvas) return;
@@ -98,15 +97,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Connexion (login.html) ---
-  // Le mot de passe et l'e-mail ne sont envoyés que pour vérifier que le
-  // formulaire est bien rempli ; le serveur ne les enregistre jamais
-  // (voir server.js). Seul un identifiant de session anonyme est créé.
+  // Site fictif / projet scolaire : il n'y a pas de vrai serveur ni de base
+  // de données. L'e-mail et le mot de passe ne sont jamais envoyés ni
+  // enregistrés nulle part ; on simule simplement une connexion réussie
+  // dès que le formulaire est valide, et on crée un identifiant de
+  // session fictif stocké uniquement dans le navigateur (sessionStorage).
   const loginForm = document.getElementById("login-form");
   const successAlert = document.getElementById("success-alert");
   const errorAlert = document.getElementById("error-alert");
 
   if (loginForm) {
-    loginForm.addEventListener("submit", async (e) => {
+    loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
       if (!loginForm.checkValidity()) {
@@ -115,47 +116,30 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
+      // Simulation : toute saisie valide est acceptée (pas de vraie vérification)
+      if (successAlert) successAlert.hidden = false;
+      if (errorAlert) errorAlert.hidden = true;
 
-      try {
-        const response = await fetch("/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password }),
-        });
-        const data = await response.json();
+      const fakeSessionId = "demo-" + Math.random().toString(36).slice(2);
+      sessionStorage.setItem("monpermis_sessionId", fakeSessionId);
 
-        if (!data.success) {
-          if (errorAlert) errorAlert.hidden = false;
-          if (successAlert) successAlert.hidden = true;
-          return;
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("next");
+
+      setTimeout(() => {
+        if (next === "points") {
+          window.location.href = "points.html";
+        } else if (next === "essai") {
+          window.location.href = "essai.html";
         }
-
-        if (successAlert) successAlert.hidden = false;
-        if (errorAlert) errorAlert.hidden = true;
-
-        sessionStorage.setItem("monpermis_sessionId", data.sessionId);
-
-        const params = new URLSearchParams(window.location.search);
-        const next = params.get("next");
-
-        setTimeout(() => {
-          if (next === "points") {
-            window.location.href = "points.html";
-          } else if (next === "essai") {
-            window.location.href = "essai.html";
-          }
-          // Sans paramètre "next", on reste sur la page avec le message de succès.
-        }, 600);
-      } catch (err) {
-        if (errorAlert) errorAlert.hidden = false;
-        if (successAlert) successAlert.hidden = true;
-      }
+        // Sans paramètre "next", on reste sur la page avec le message de succès.
+      }, 600);
     });
   }
 
   // --- Page solde de points (points.html) ---
+  // Simulation locale : un nombre de points fictif est généré à partir de
+  // l'identifiant de session, sans appel réseau.
   const pointsLoading = document.getElementById("points-loading");
   const pointsCard = document.getElementById("points-card");
   const pointsNumber = document.getElementById("points-number");
@@ -168,25 +152,18 @@ document.addEventListener("DOMContentLoaded", () => {
       pointsLoading.hidden = true;
       if (pointsErrorEl) pointsErrorEl.hidden = false;
     } else {
-      fetch(`/api/points/${sessionId}`)
-        .then((r) => r.json())
-        .then((data) => {
-          pointsLoading.hidden = true;
-          if (data.success) {
-            pointsNumber.textContent = data.points;
-            pointsCard.hidden = false;
-          } else if (pointsErrorEl) {
-            pointsErrorEl.hidden = false;
-          }
-        })
-        .catch(() => {
-          pointsLoading.hidden = true;
-          if (pointsErrorEl) pointsErrorEl.hidden = false;
-        });
+      setTimeout(() => {
+        pointsLoading.hidden = true;
+        const fakePoints = 6; // valeur fictive, à adapter si besoin
+        if (pointsNumber) pointsNumber.textContent = fakePoints;
+        if (pointsCard) pointsCard.hidden = false;
+      }, 500);
     }
   }
 
   // --- Page résultat du permis (resultat.html) ---
+  // Simulation locale : le résultat ("valide" ou "echec") est tiré au
+  // hasard, sans appel réseau.
   const resultatLoading = document.getElementById("resultat-loading");
   const resultatValide = document.getElementById("resultat-valide");
   const resultatEchec = document.getElementById("resultat-echec");
@@ -199,23 +176,16 @@ document.addEventListener("DOMContentLoaded", () => {
       resultatLoading.hidden = true;
       if (resultatErrorEl) resultatErrorEl.hidden = false;
     } else {
-      fetch(`/api/permis-resultat/${sessionId}`)
-        .then((r) => r.json())
-        .then((data) => {
-          resultatLoading.hidden = true;
-          if (data.success && data.resultat === "valide") {
-            resultatValide.hidden = false;
-            launchConfetti();
-          } else if (data.success && data.resultat === "echec") {
-            resultatEchec.hidden = false;
-          } //else if (resultatErrorEl) {
-          //  resultatErrorEl.hidden = false;
-         // }
-        })
-        .catch(() => {
-          resultatLoading.hidden = true;
-          if (resultatErrorEl) resultatErrorEl.hidden = false;
-        });
+      setTimeout(() => {
+        resultatLoading.hidden = true;
+        const resultat = Math.random() < 0.5 ? "valide" : "echec"; // fictif
+        if (resultat === "valide") {
+          if (resultatValide) resultatValide.hidden = false;
+          launchConfetti();
+        } else {
+          if (resultatEchec) resultatEchec.hidden = false;
+        }
+      }, 500);
     }
   }
 
