@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Résultat du permis de conduire — MonPermis</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo"><span class="mark"></span> MonPermis</div>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="categories.html">Démarches</a>
+      <a href="permis.html">Permis de conduire</a>
+      <!--<a href="login.html">Me connecter</a>-->
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <p class="breadcrumb"><a href="index.html">🏠</a> &nbsp;|&nbsp; Résultat du permis de conduire</p>
+
+  <div class="result-wrap">
+    <div id="resultat-loading">Récupération de votre résultat...</div>
+
+    <div id="resultat-valide" class="result-card success" hidden>
+      <canvas id="confetti-canvas"></canvas>
+      <div class="result-icon">✓</div>
+      <h1>Félicitations !</h1>
+      <p>Vous avez obtenu votre permis de conduire.
+Vous pouvez desormais le telecharger..</p>
+      <p class="points-note"></p>
+    </div>
+
+    <!--<div id="resultat-echec" class="result-card failure" hidden>
+      <div class="result-icon">✕</div>
+      <h1>Permis non obtenu</h1>
+      <p>Votre résultat n'est pas favorable cette fois-ci. Vous pouvez présenter à nouveau l'examen.</p>
+      <p class="points-note">Résultat simulé à des fins de démonstration.</p>
+    </div>-->
+
+    <div id="resultat-error" class="alert-error" hidden>
+      Impossible de récupérer votre résultat. Merci de vous <a href="login.html?next=resultat">reconnecter</a>.
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>MonPermis — </p>
+    <p class="disclaimer"> </p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

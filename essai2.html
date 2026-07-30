@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historique des examens</title>
+<style>
+  :root{
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --blue: #2b2f77;
+    --blue-link: #2f3a9e;
+    --green-bg: #d7f4e3;
+    --green-text: #1a8a4a;
+    --red-bg: #fbdede;
+    --red-text: #d13b3b;
+    --text: #16181d;
+    --muted: #6b7280;
+    --border: #ececef;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    padding:24px 12px;
+  }
+  .screen{
+    width:100%;
+    max-width:100%;
+    background:var(--card);
+    border-radius:20px;
+    padding:28px 24px 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .category{
+    font-size:17px;
+    color:var(--text);
+    margin:0 0 32px;
+  }
+  .category b{ font-weight:700; }
+
+  h1{
+    font-size:30px;
+    line-height:1.25;
+    font-weight:800;
+    margin:0 0 20px;
+  }
+
+  hr.top{
+    border:none;
+    border-top:1px solid var(--border);
+    margin:0 0 20px;
+  }
+
+  .entry{
+    padding:18px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .entry:last-of-type{ border-bottom:none; }
+
+  .entry-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .entry-type{
+    color:var(--blue);
+    font-weight:700;
+    font-size:19px;
+    margin:0 0 6px;
+  }
+  .entry-date{
+    font-size:17px;
+    color:var(--text);
+    margin:0 0 12px;
+  }
+  .chevron{
+    color:var(--blue);
+    font-size:14px;
+    align-self:flex-start;
+    margin-top:2px;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.3px;
+  }
+  .badge.favorable{ background:var(--green-bg); color:var(--green-text); }
+  .badge.insuffisant{ background:var(--red-bg); color:var(--red-text); }
+  .badge .icon{
+    width:18px; height:18px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    color:#fff;
+  }
+  .badge.favorable .icon{ background:var(--green-text); }
+  .badge.insuffisant .icon{ background:var(--red-text); }
+
+  .school-link{
+    margin-top:20px;
+    padding-top:22px;
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:17px;
+    font-weight:600;
+    color:var(--text);
+    cursor:pointer;
+  }
+  .school-link .house{
+    width:26px; height:26px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--blue);
+  }
+</style>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="screen">
+<header class="site-header">
+  <div class="container">
+    <div class="logo"><span class="mark"></span> MonPermis</div>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="categories.html">Démarches</a>
+      <a href="permis.html">Permis de conduire</a>
+      
+    </nav>
+  </div>
+</header>
+
+  <p class="category">Catégorie de permis : <b>B</b></p>
+
+  <h1>Historique du/des examen(s) passé(s)</h1>
+  <hr class="top">
+
+  <div class="entry">
+    <div class="entry-type">Pratique</div>
+    <div class="entry-date">7 juillet 2026</div>
+    <span class="badge favorable"><span class="icon">✓</span>FAVORABLE</span>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div>
+        <div class="entry-type">Code</div>
+        <div class="entry-date">4 février 2026</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <span class="badge favorable"><span class="icon">✓</span>FAVORABLE</span>
+  </div>
+
+  <div class="entry">
+    <div class="entry-header">
+      <div>
+        <div class="entry-type">Code</div>
+        <div class="entry-date">31 janvier 2026</div>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <span class="badge insuffisant"><span class="icon">✕</span>INSUFFISANT</span>
+  </div>
+
+  <div class="school-link">
+    <span class="house">🏠</span>
+    Mon auto-école
+  </div>
+</div>
+
+</body>
+</html>

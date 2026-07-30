@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Me connecter — MonPermis</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo"><span class="mark"></span> MonPermis</div>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="categories.html">Démarches</a>
+      <a href="permis.html">Permis de conduire</a>
+      <!-- <a href="login.html">Me connecter</a>-->
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <div class="login-wrap">
+
+    <div class="info-banner">
+      <span class="badge">i</span>
+      <span>Prochainement, pour renforcer la sécurité de votre compte, un code de sécurité vous sera envoyé par e-mail pour finaliser votre connexion.</span>
+    </div>
+
+    <h1>Accéder aux services du permis de conduire</h1>
+    <p>Connectez-vous pour consulter votre solde de points, télécharger vos attestations de droit à conduire, réserver une place d'examen ou connaître vos résultats.</p>
+
+    <hr class="divider" />
+
+    <h1>Me connecter avec mon compte</h1>
+    <p class="hint">Tous les champs sont obligatoires.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Adresse électronique</label>
+        <p class="hint">Format attendu : nom@domaine.fr</p>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <label for="password">Mot de passe</label>
+          <label><input type="checkbox" id="show-password" /> Afficher</label>
+        </div>
+        <input type="password" id="password" name="password" required />
+      </div>
+
+      <a class="forgot" href="#">Mot de passe oublié ?</a>
+
+      <div class="alert-success" id="success-alert" hidden>
+        <span class="dot">✓</span> Succès ! Redirection en cours...
+      </div>
+
+      <div class="alert-error" id="error-alert" hidden>
+        Une erreur est survenue. Merci de réessayer.
+      </div>
+
+      <button class="btn-primary" type="submit">Me connecter</button>
+    </form>
+
+    <hr class="divider" />
+
+    <h2>Vous n'avez pas de compte ?</h2>
+    <a class="btn-outline" href="#">Créer mon compte</a>
+
+    <hr class="divider" />
+
+    <h2>M'identifier avec FranceConnect</h2>
+    <p>FranceConnect est la solution proposée pour sécuriser et simplifier la connexion aux services en ligne.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>MonPermis —</p>
+    <p class="disclaimer"></p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

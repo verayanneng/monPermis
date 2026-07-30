@@ -1,0 +1,30 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+
+// 1. Servir tous les fichiers statiques (CSS, JS, images, HTML)
+app.use(express.static(__dirname));
+
+// 2. Routes explicites pour vos pages
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/categories', (req, res) => {
+  res.sendFile(path.join(__dirname, 'categories.html'));
+});
+
+app.get('/permis', (req, res) => {
+  res.sendFile(path.join(__dirname, 'permis.html'));
+});
+
+// 3. Redirection globale pour attraper n'importe quelle autre page HTML
+app.get('/:page', (req, res) => {
+  const page = req.params.page;
+  res.sendFile(path.join(__dirname, page.endsWith('.html') ? page : `${page}.html`));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Serveur prêt sur le port ${PORT}`));
+
+module.exports = app;

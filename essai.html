@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Permis de conduire : inscription et résultat — MonPermis</title>
+<style>
+  :root{
+    --bg: #ffffff;
+    --text: #16181d;
+    --muted: #4b4f56;
+    --pill-bg: #f0f1f3;
+    --blue: #1a1a8c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#eceef1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    padding:24px 12px;
+  }
+  .screen{
+    width:100%;
+    max-width:100%;
+    background:var(--bg);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  h1{
+    font-size:26px;
+    line-height:1.25;
+    font-weight:800;
+    margin:0;
+    padding:24px 24px 20px;
+  }
+  .photo{
+    width:100%;
+    height:220px;
+    background:
+      radial-gradient(circle at 10% 60%, rgba(255,255,255,0.5), transparent 40%),
+      linear-gradient(160deg,#bfe3f5,#9fd3ec 60%, #8ccbe8);
+    position:relative;
+    overflow:hidden;
+  }
+  .confetti{
+    position:absolute;
+    display:block;
+  }
+  .content{
+    padding:24px;
+  }
+  .pill{
+    display:inline-block;
+    background:var(--pill-bg);
+    color:var(--text);
+    font-weight:700;
+    font-size:15px;
+    padding:10px 18px;
+    border-radius:20px;
+    margin-bottom:20px;
+  }
+  h2{
+    font-size:24px;
+    font-weight:800;
+    line-height:1.3;
+    margin:0 0 20px;
+  }
+  p{
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text);
+    margin:0 0 18px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--blue);
+    color:#fff;
+    font-weight:700;
+    font-size:16px;
+    text-align:center;
+    padding:16px 20px;
+    border-radius:10px;
+    width:100%;
+    margin-top:10px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn a{
+text-decoration: none;
+color: white;
+}
+</style>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+<div class="screen">
+<header class="site-header">
+  <div class="container">
+    <div class="logo"><span class="mark"></span> MonPermis</div>
+    <nav class="main-nav">
+      <a href="index.html">Accueil</a>
+      <a href="categories.html">Démarches</a>
+      <a href="permis.html">Permis de conduire</a>
+      
+    </nav>
+  </div>
+</header>
+  <h1>Historique du/des examen(s) passé(s)</h1>
+
+  <div class="photo" id="confettiPhoto"></div>
+
+  <div class="content">
+    <span class="pill">Examen de conduite du 29 Juillet 2026</span>
+
+    <h2>Félicitations DJOMOU VERA !</h2>
+
+    <p>Vous venez d'obtenir votre permis de conduire.</p>
+
+    <p><b>Pour accéder à votre certificat</b> de réussite et au détail de votre résultat, <b>vous devez visionner</b> les conseils de la sécurité routière.</p>
+
+    <button class="btn"><a href="./essai2.html">Accéder à mon résultat</a></button>
+  </div>
+
+</div>
+
+<script>
+  // Génère des confettis simples dans le bandeau photo
+  const container = document.getElementById('confettiPhoto');
+  const colors = ['#e63946', '#2b2f77', '#ffffff', '#1d1d3b'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('span');
+    c.className = 'confetti';
+    const w = 4 + Math.random() * 6;
+    const h = 10 + Math.random() * 18;
+    c.style.width = w + 'px';
+    c.style.height = h + 'px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.top = (Math.random() * 100) + '%';
+    c.style.left = (Math.random() * 100) + '%';
+    c.style.transform = `rotate(${Math.random() * 360}deg)`;
+    c.style.opacity = 0.85;
+    container.appendChild(c);
+  }
+</script>
+
+</body>
+</html>
